@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>秘密基地开关</title>
+    <script src="js/v3.2.8/vue.global.prod.js" type="text/javascript" charset="utf-8"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        #app {
+            text-align: center;
+        }
+        .status-text {
+            font-size: 34px;
+            margin-bottom: 28px;
+            font-weight: bold;
+            color: #333;
+            transition: color 0.3s;
+        }
+        .active-text {
+            color: #27ae60;
+        }
+        .btn-container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        .btn-container:active {
+            transform: translateY(6px);
+        }
+        .btn-img {
+            width: 280px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div class="status-text" :class="{ 'active-text': hasOpened }">
+        {{ hasOpened ? '已开启秘密基地' : '按下按钮开启秘密基地' }}
+    </div>
+
+    <div class="btn-container" 
+         @mousedown="pressDown" 
+         @mouseup="pressUp" 
+         @mouseleave="pressUp">
+        <img :src="isVisualPressed ? 'img/按钮1.png' : 'img/按钮2.png'" 
+             class="btn-img" 
+             alt="Button">
+    </div>
+</div>
+
+<script>
+    const App = {
+        data() {
+            return {
+                isVisualPressed: false,
+                hasOpened: false,
+                clickSound: new Audio('img/Wood_click.mp3') 
+            }
+        },
+        methods: {
+            pressDown() {
+                this.isVisualPressed = true;
+                this.clickSound.currentTime = 0;
+                this.clickSound.play().catch(e => {});
+                this.hasOpened = true;
+            },
+            pressUp() {
+                this.isVisualPressed = false;
+            }
+        }
+    };
+    Vue.createApp(App).mount('#app');
+</script>
+
+</body>
+</html>
